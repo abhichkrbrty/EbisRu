@@ -1,0 +1,92 @@
+{
+  "quality": {
+    "identical_duplicates": 1,
+    "input_events": 7,
+    "invalid_quotes": 1,
+    "trades": 1,
+    "unique_events": 6
+  },
+  "rows": [
+    {
+      "at": "2030-01-07T14:30:00Z",
+      "midpoint": 100.0,
+      "past_log_return_bp": null,
+      "quote_at": "2030-01-07T14:30:00Z",
+      "reason": "supported",
+      "session": "toy-session-A",
+      "spread": 2.0,
+      "supported": true
+    },
+    {
+      "at": "2030-01-07T14:30:01Z",
+      "midpoint": 100.0,
+      "past_log_return_bp": 0.0,
+      "quote_at": "2030-01-07T14:30:00Z",
+      "reason": "supported",
+      "session": "toy-session-A",
+      "spread": 2.0,
+      "supported": true
+    },
+    {
+      "at": "2030-01-07T14:30:02Z",
+      "midpoint": 101.0,
+      "past_log_return_bp": 99.503309,
+      "quote_at": "2030-01-07T14:30:02Z",
+      "reason": "supported",
+      "session": "toy-session-A",
+      "spread": 2.0,
+      "supported": true
+    },
+    {
+      "at": "2030-01-07T14:30:03Z",
+      "midpoint": null,
+      "past_log_return_bp": null,
+      "quote_at": "2030-01-07T14:30:03Z",
+      "reason": "invalid_latest_quote",
+      "session": "toy-session-A",
+      "spread": null,
+      "supported": false
+    },
+    {
+      "at": "2030-01-07T14:30:05Z",
+      "midpoint": 102.0,
+      "past_log_return_bp": null,
+      "quote_at": "2030-01-07T14:30:05Z",
+      "reason": "supported",
+      "session": "toy-session-A",
+      "spread": 2.0,
+      "supported": true
+    },
+    {
+      "at": "2030-01-07T14:30:08Z",
+      "midpoint": null,
+      "past_log_return_bp": null,
+      "quote_at": "2030-01-07T14:30:05Z",
+      "reason": "stale_quote",
+      "session": "toy-session-A",
+      "spread": null,
+      "supported": false
+    },
+    {
+      "at": "2030-01-08T14:30:00Z",
+      "midpoint": null,
+      "past_log_return_bp": null,
+      "quote_at": null,
+      "reason": "no_quote",
+      "session": "toy-session-B",
+      "spread": null,
+      "supported": false
+    },
+    {
+      "at": "2030-01-08T14:30:01Z",
+      "midpoint": 200.0,
+      "past_log_return_bp": null,
+      "quote_at": "2030-01-08T14:30:01Z",
+      "reason": "supported",
+      "session": "toy-session-B",
+      "spread": 2.0,
+      "supported": true
+    }
+  ],
+  "synthetic": true
+}
