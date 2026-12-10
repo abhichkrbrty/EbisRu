@@ -1,41 +1,39 @@
-<div align="center">
-
 # EbisRu
 
-### Market data systems · Quantitative research · Machine learning
+**Market data systems · Quantitative research · Machine learning**
+Independent research and engineering by [Abhi Chakraborty](https://github.com/abhichkrbrty).
 
-**Independent personal research by [Abhi Chakraborty](https://github.com/abhichkrbrty)**
+I built EbisRu to investigate market behavior at a resolution that price candles cannot explain. A candle compresses a period into a few values; it loses the order of trades, changing quotes, liquidity, and the conditions under which a decision could have been made. Before I could ask a useful modeling question, I needed a historical record I could trust.
 
-From compressed event archives to causal datasets, validated models and restartable research infrastructure.
+That requirement grew into a data and research system: recovering archives, validating what arrived, constructing causal observations, fitting models, comparing them against strong controls, and keeping research outputs separate from execution decisions.
 
-[Architecture](docs/architecture.md) · [Engineering benchmarks](docs/benchmarks.md) · [Machine learning](docs/machine-learning.md) · [Synthetic demos](demo/README.md)
+**Explore:** [Data engineering](docs/data-engineering.md) · [Quantitative research](docs/quantitative-research.md) · [Trishul world-model research](docs/case-studies/trishul.md) · [Run the synthetic examples](demo/README.md).
 
-</div>
+<a id="about-this-portfolio"></a>
+<a id="market-data-systems--quantitative-research--machine-learning"></a>
 
----
+## Building the data foundation
 
-## Engineering at a glance
+The difficult part of a large historical backfill is knowing when it is correct. A downloaded object can be incomplete. A restarted job can duplicate work. A temporal join can silently use a future observation. A model can appear to improve because its comparison population changed.
 
-| 464 million | 108 payloads | 60 sessions | 0.871 GB |
-|:---:|:---:|:---:|:---:|
-| Recovered trade + quote records | SHA-256 verified | Integrated detailed corpus | Observed peak process-tree RSS |
+I addressed these as connected problems. The recovery path freezes object identities, verifies actual bytes and SHA-256 digests, fully reads compressed payloads, and records completion. Processing proceeds through bounded batches and session partitions. Staged outputs become accepted inputs only after validation; a repeat request checks the completion record before doing the work again.
 
-The archive recovery processed **11.64 GB in approximately 158 minutes**, recovering 54 sessions and integrating six existing sessions. These are measurements from one completed private research run; [scope, exact counts and limitations](docs/benchmarks.md) are documented.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/archive-recovery-dark.svg">
+  <img alt="Archive recovery results: 108 payloads, 54 recovered sessions, roughly 158 minutes, and 0.871 GB observed peak process-tree memory" src="assets/archive-recovery-light.svg">
+</picture>
 
-A separate metadata audit verified **1,643,940 minute observations across 4,230 instrument-session partitions and 2,115 dates**. This retained minute corpus is separate from the event-recovery measurement above. [Measurement boundaries](docs/benchmarks.md#separate-retained-minute-corpus).
+*One completed recovery/conversion/validation run: 11.64 GB of compressed archives, with integrity and restart checks retained alongside the outputs.*
 
-**Choose a review path:** [Data engineering](docs/data-engineering.md) · [Quantitative research](docs/quantitative-research.md) · [Trishul research case study](docs/case-studies/trishul.md) · [Trading infrastructure](docs/trading-infrastructure.md).
+<a id="engineering-at-a-glance"></a>
 
-## What I built
+The run processed **464,013,890 reported market events**, recovering **108 payloads across 54 trading sessions** in **157.67 minutes** with **0.871 GB observed peak process-tree RSS**. Six existing sessions were reused to form a 60-date detailed corpus. These results matter because they show a backfill can be bounded by active work rather than by the size of the historical archive.
 
-- **Data engineering:** provider adapters, integrity-checked archive recovery, compressed columnar storage, bounded event processing and atomic session commits.
-- **Time-series systems:** causal joins, exchange-calendar partitions, multi-resolution state and feature pipelines, explicit freshness and missingness.
-- **Quantitative research:** preregistered comparisons, statistical state models, session-level uncertainty, baseline controls and documented negative findings.
-- **Machine learning:** completed causal temporal-network training, training-only transforms, masked multi-task losses and independently validated inference.
-- **Options intelligence:** separate causal state and outcome contracts, fixed statistical models and quote-side economic diagnostics.
-- **Reliability:** interruption/restart checks, deterministic replay, future-suffix mutation tests and a locally validated virtual execution boundary.
+A **separate retained minute dataset** contains **1,643,940 observations, 4,230 instrument-session partitions, and 2,115 dates**. Those counts describe another corpus, not additional output measured by the recovery benchmark. [Exact measurements and denominators](docs/benchmarks.md) remain available for technical review.
 
-## System design
+## From historical records to a causal experiment
+
+Reliable files are only the beginning. The research needs the information available at a decision time, with instrument identity, session boundaries, quote age, and missingness intact. I separate causal features from future outcomes so an inference consumer does not need access to the answer it will later be judged against.
 
 ```mermaid
 flowchart TB
@@ -48,33 +46,25 @@ flowchart TB
     R -. private model artifacts .-> I
 ```
 
-## Implementation status
+*The same validated observations feed feature construction and outcome assessment through different contracts. Only causal features reach inference.*
 
-| Area | Verified status |
-|:---|:---|
-| Historical ingestion, archive recovery and dataset construction | Implemented; completed runs and validation recorded |
-| Statistical and neural modeling | Trained and evaluated locally; findings mixed |
-| Independent inference | Implemented; serialization and causal-input checks passed |
-| WebSocket ingestion and virtual shadow runtime | Implemented; recorded replay tested; authenticated streaming inactive |
-| Broker execution foundation | PAPER-only adapter and tests inspected; operational deployment not established |
-| Live trading and profitable strategy | No production deployment or profitability claim |
+A backward temporal join cannot repair earlier state with a later quote. Nor should an invalid latest quote be replaced with an older valid one and called current. Tests such as future-suffix mutation make these rules observable: changing later data must leave earlier features unchanged. The [data-engineering story](docs/data-engineering.md) explains these decisions and their application to enterprise backfills, reconciliation, and research platforms.
 
-**Implemented** means source was inspected; **tested** means a saved validation report or test source supports the stated scope. **Deployed** requires operational evidence, which this review does not establish. Planned work remains labeled separately. [Evidence map](docs/evidence.md).
+<a id="what-i-built"></a>
 
-## Explore the work
+## What the models taught me
 
-| Case study | Focus |
-|:---|:---|
-| [Architecture](docs/architecture.md) | Contracts, information flow and operational boundaries |
-| [Data engineering](docs/data-engineering.md) | Recovery, reconciliation, storage and restart safety |
-| [Quantitative research](docs/quantitative-research.md) | Causal mathematics, statistical models and validation design |
-| [Machine learning](docs/machine-learning.md) | Temporal architecture, training and inference |
-| [Trishul](docs/case-studies/trishul.md) | Recurrent state, memory interventions, probabilistic scenarios and negative findings |
-| [Trading infrastructure](docs/trading-infrastructure.md) | Provider/risk/order contracts, PAPER adapter and virtual shadow boundaries |
-| [Options intelligence](docs/options-intelligence.md) | Contract state, modeling and data limitations |
-| [Benchmarks](docs/benchmarks.md) | Exact engineering measurements and scope |
-| [Research findings](docs/research-findings.md) | What held up, what failed and what remains unresolved |
-| [Technology stack](docs/technology-stack.md) | Tools tied to inspected implementation |
+With this foundation in place, I investigated statistical state models, causal temporal networks, and recurrent market representations. The central question became more demanding than whether a model could fit a complex time series: **does it add useful future information beyond strong current-state, activity, volatility, and time-of-day controls?**
+
+[Trishul](docs/case-studies/trishul.md) explores that question through recurrent memory, latent-state analysis, multi-horizon forecasts, and scenario evaluation. Resetting recurrent state asks whether a model uses history. Comparing it with a strong reference asks whether that history adds useful information. Those are separate experiments, and their answers need not agree.
+
+The research produced meaningful state/history representation and mixed distributional findings. Stronger controls reduced apparent incremental gains; the experiments did not establish qualified directional alpha or economic advantage. That result shaped the next questions rather than being hidden behind a favorable chart. [Research findings](docs/research-findings.md) retain the rejected hypotheses and unresolved comparisons.
+
+## From a forecast to an execution boundary
+
+An accurate description of market activity does not automatically identify a trade. A forecast must survive delay, spread, available liquidity, and the remaining movement at the original endpoint. I keep the research assessment separate from provider, risk, order, and position contracts.
+
+The implementation includes execution interfaces, a PAPER-constrained broker adapter, and a separate virtual shadow runtime with recorded replay checks. The [execution architecture](docs/trading-infrastructure.md) explains duplicate suppression, session handling, restart state, and the boundary between observational research and order submission.
 
 ## Run the public demonstration
 
@@ -84,14 +74,24 @@ python3 -B demo/probabilistic_evaluation.py
 python3 -B -m unittest discover -s demo -p 'test_*.py' -v
 ```
 
-The demo uses **entirely synthetic financial data**, Python's standard library and no network access. It illustrates normalization, causal alignment, session partitioning and quality checks. It is original educational code; it contains no proprietary strategy logic.
+The network-free examples use invented observations and Python's standard library. The **23 tests** cover temporal alignment, supported outcomes, deterministic behavior, partitioning, and evaluation arithmetic. They make selected contracts inspectable without distributing private models or restricted observations.
 
-## About this portfolio
+## Explore the work
 
-EbisRu is an **independent personal research project, separate from RuruSystems**. This repository presents selected engineering accomplishments and research methodology.
+- [Architecture](docs/architecture.md), [data engineering](docs/data-engineering.md), and [benchmarks](docs/benchmarks.md): how the dataset becomes trustworthy.
+- [Quantitative research](docs/quantitative-research.md), [machine learning](docs/machine-learning.md), and [Trishul](docs/case-studies/trishul.md): questions, model families, controls, and interpretation.
+- [Trading infrastructure](docs/trading-infrastructure.md) and [options intelligence](docs/options-intelligence.md): downstream contracts and execution constraints.
+- [Technology stack](docs/technology-stack.md), [evidence map](docs/evidence.md), and [publication audit](docs/publication-audit.md): implementation detail and measurement provenance.
 
-**The proprietary implementation and research datasets are private. Technical walkthroughs are available upon request**, subject to confidentiality and data-license restrictions. This public repository contains documentation and synthetic examples only; it includes no model weights, licensed observations or private research artifacts. See [public-content boundaries](NOTICE.md).
+<a id="system-design"></a>
+<a id="implementation-status"></a>
+
+## Scope and research limits
+
+EbisRu is independent personal research, separate from RuruSystems. This public repository contains selected documentation and independently written synthetic examples. The implementation, datasets, fitted artifacts, private feature recipes, and strategy rules remain private; [NOTICE](NOTICE.md) and [license scope](LICENSE) describe the boundaries.
+
+The recovery was serial Python/Arrow/Parquet processing, not a Spark or distributed-cluster benchmark. The model studies are local research with limited, partly historically exposed evaluation populations. Authenticated streaming, current operational deployment, profitable live execution, and prospective alpha qualification are not established. The latest eight-date capture preparation is complete, while its economic comparison remains unscored and the related execution research paused. Detailed status and exposure qualifications remain in the linked evidence documents.
 
 ## Related engineering work
 
-[Three-track professional portfolio](https://github.com/abhichkrbrty/abhichkrbrty) · [KalRu software/AI architecture](https://github.com/abhichkrbrty/Kala-Engine) · [Current evidence and extension audit](docs/publication-audit.md).
+[Professional portfolio](https://github.com/abhichkrbrty/abhichkrbrty) · [Data-platform narrative](https://github.com/abhichkrbrty/abhichkrbrty/blob/main/docs/data-engineering.md) · [KalRu software/AI architecture](https://github.com/abhichkrbrty/Kala-Engine).
