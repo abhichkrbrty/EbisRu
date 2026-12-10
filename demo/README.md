@@ -22,3 +22,16 @@ The first command prints deterministic JSON matching [expected-output.json](expe
 Latest invalid quotes are not skipped in favor of older valid prices. Identical duplicate events are counted and collapsed; conflicting IDs fail validation. Future events cannot alter earlier rows. The test suite checks these failure modes and deterministic replay.
 
 This compact in-memory example favors readability. It does not implement the private archive engine, exchange schedules, streaming receipt-time latency or the scale benchmark.
+
+## Probabilistic evaluation contracts
+
+```sh
+python3 -B demo/probabilistic_evaluation.py
+python3 -B -m unittest discover -s demo -p 'test_*.py' -v
+```
+
+This independent example evaluates invented frozen forecast samples using empirical CRPS and Brier scores. It enforces exact session/endpoint identity, rejects late publication and duplicates, preserves unknown outcomes, respects outcome availability, and weights session means equally. Tests include future-suffix mutation and a case where date weighting differs from pooled-row scoring.
+
+All inputs are literal invented values with synthetic session labels. They are not samples, transformations or fits from market data. The reported scores are **demonstration outputs**, not EbisRu or Trishul performance. There is no model training, feature producer, strategy, market acquisition, broker access, uncertainty interval or significance test in this example. The interface cannot prove that an external producer used causal features; that requires separate producer/pipeline validation.
+
+[Scientific context](../docs/case-studies/trishul.md) · [General scoring definitions](../docs/quantitative-research.md).

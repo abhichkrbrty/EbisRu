@@ -27,3 +27,9 @@ models/
 private/
 .review/
 .DS_Store
+
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.DS_Store

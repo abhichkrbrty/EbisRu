@@ -25,3 +25,14 @@ The identifiers below let a technical walkthrough trace claims to retained priva
 - **Planned:** a proposed capability or qualification gate; not a completed accomplishment.
 
 Numerical public measurements describe engineering counts and resource use. Provider observations, outcome distributions, model predictions, model coefficients, trading parameters and private artifact paths are excluded. The [benchmark page](benchmarks.md) explains the measurement denominator and limits.
+
+## December 9 extension
+
+The original E1–E9 assessment remains a December 3 snapshot. A separate read-only extension reviewed current source and retained research through **9 December 2026**.
+
+| ID | Additional evidence reviewed | Public claim supported |
+| --- | --- | --- |
+| E10 | Retained minute structural-state Parquet footers, physical partition count and distinct parent-date count | 1,643,940 rows, 4,230 instrument-session partitions, 2,115 dates; metadata-only measurement separate from archive recovery |
+| E11 | Current Trishul statistical/recurrent/native/access/economic/relational modules, relevant tests, final/validation reports, exposure manifests and source-rights decisions | Implemented research components, completed experiments and qualitative negative/inconclusive findings; blocked new fits not claimed executed |
+
+No private source or market-derived result table was copied. Engineering counts are published with their scope; raw observations, fitted parameters, exact strategy rules and numeric forecast/economic outputs remain excluded. New public evaluation code is independently written and synthetic. [Extension audit](publication-audit.md).

@@ -22,3 +22,9 @@ Reserve an evaluation population before further model selection. Chronological o
 Only high-level conclusions are public. No return series, market-data chart, fitted parameter set, trading rule, strategy threshold or trained checkpoint is included. Engineering PASS refers to specified validation checks, not source perfection, predictive superiority, profitability or production readiness.
 
 Evidence: E1–E9 in the [evidence map](evidence.md).
+
+## Trishul extension — December 2026
+
+Recent recurrent/native observational studies found measurable history and context representation, but no qualified incremental anticipation or economic advantage was advanced. Memory use, latent decodability, descriptive formations and calibrated-looking scenarios were evaluated separately from useful directional prediction. Later practical-effect tests rejected some hypotheses while other contrasts remained inconclusive; some new fitting was blocked by source rights or missing confirming populations.
+
+See the [Trishul case study](case-studies/trishul.md) for chronology, interventions, strong controls and the distinction between completed experiments and blocked work. Negative findings are retained rather than replaced with a claim of a profitable world model.

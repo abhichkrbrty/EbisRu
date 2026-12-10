@@ -8,7 +8,7 @@
 
 From compressed event archives to causal datasets, validated models and restartable research infrastructure.
 
-[Architecture](docs/architecture.md) · [Engineering benchmarks](docs/benchmarks.md) · [Machine learning](docs/machine-learning.md) · [Synthetic demo](demo/README.md)
+[Architecture](docs/architecture.md) · [Engineering benchmarks](docs/benchmarks.md) · [Machine learning](docs/machine-learning.md) · [Synthetic demos](demo/README.md)
 
 </div>
 
@@ -21,6 +21,10 @@ From compressed event archives to causal datasets, validated models and restarta
 | Recovered trade + quote records | SHA-256 verified | Integrated detailed corpus | Observed peak process-tree RSS |
 
 The archive recovery processed **11.64 GB in approximately 158 minutes**, recovering 54 sessions and integrating six existing sessions. These are measurements from one completed private research run; [scope, exact counts and limitations](docs/benchmarks.md) are documented.
+
+A separate metadata audit verified **1,643,940 minute observations across 4,230 instrument-session partitions and 2,115 dates**. This retained minute corpus is separate from the event-recovery measurement above. [Measurement boundaries](docs/benchmarks.md#separate-retained-minute-corpus).
+
+**Choose a review path:** [Data engineering](docs/data-engineering.md) · [Quantitative research](docs/quantitative-research.md) · [Trishul research case study](docs/case-studies/trishul.md) · [Trading infrastructure](docs/trading-infrastructure.md).
 
 ## What I built
 
@@ -65,6 +69,8 @@ flowchart TB
 | [Data engineering](docs/data-engineering.md) | Recovery, reconciliation, storage and restart safety |
 | [Quantitative research](docs/quantitative-research.md) | Causal mathematics, statistical models and validation design |
 | [Machine learning](docs/machine-learning.md) | Temporal architecture, training and inference |
+| [Trishul](docs/case-studies/trishul.md) | Recurrent state, memory interventions, probabilistic scenarios and negative findings |
+| [Trading infrastructure](docs/trading-infrastructure.md) | Provider/risk/order contracts, PAPER adapter and virtual shadow boundaries |
 | [Options intelligence](docs/options-intelligence.md) | Contract state, modeling and data limitations |
 | [Benchmarks](docs/benchmarks.md) | Exact engineering measurements and scope |
 | [Research findings](docs/research-findings.md) | What held up, what failed and what remains unresolved |
@@ -74,6 +80,7 @@ flowchart TB
 
 ```sh
 python3 -B demo/synthetic_pipeline.py
+python3 -B demo/probabilistic_evaluation.py
 python3 -B -m unittest discover -s demo -p 'test_*.py' -v
 ```
 
@@ -84,3 +91,7 @@ The demo uses **entirely synthetic financial data**, Python's standard library a
 EbisRu is an **independent personal research project, separate from RuruSystems**. This repository presents selected engineering accomplishments and research methodology.
 
 **The proprietary implementation and research datasets are private. Technical walkthroughs are available upon request**, subject to confidentiality and data-license restrictions. This public repository contains documentation and synthetic examples only; it includes no model weights, licensed observations or private research artifacts. See [public-content boundaries](NOTICE.md).
+
+## Related engineering work
+
+[Three-track professional portfolio](https://github.com/abhichkrbrty/abhichkrbrty) · [KalRu software/AI architecture](https://github.com/abhichkrbrty/Kala-Engine) · [Current evidence and extension audit](docs/publication-audit.md).

@@ -45,3 +45,11 @@ Staged files and journals are flushed before atomic completion. Validation repor
 Earlier pipeline milestones recorded a generated-bytecode preservation exception and a separate memory breach. Those were retained in the research record; the measured recovery run has its own passing resource and preservation evidence. This portfolio does not generalize one successful run into a claim that every milestone was defect-free.
 
 See [benchmarks](benchmarks.md) and evidence E1–E3, E6, E9.
+
+## Separate minute corpus and engineering scope
+
+A fresh metadata-only audit verified **1,643,940 retained minute observations across 4,230 instrument-session Parquet partitions and 2,115 dates**. This is separate from the event recovery above. The [benchmark page](benchmarks.md) gives the denominator and explains why those rows, partitions and event counts must not be conflated.
+
+The implementation demonstrates bounded Python/Arrow/Parquet processing, schema/support validation, provenance, session boundaries and recovery. It is not presented as a Spark cluster or distributed processing benchmark. S3-compatible object access does not imply AWS deployment. The streaming adapter's local replay evidence does not establish an activated live feed.
+
+For the infrastructure consuming these datasets, see [trading and execution boundaries](trading-infrastructure.md). For the professional review path, see the [data-engineering portfolio overview](https://github.com/abhichkrbrty/abhichkrbrty/blob/main/docs/data-engineering.md).

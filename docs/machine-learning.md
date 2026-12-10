@@ -41,3 +41,9 @@ The completed neural comparison reported mixed or inconclusive scientific eviden
 This is trained-and-tested research software. Production serving, live feed parity, operational deployment and trading qualification are not established. No training or private inference was run while preparing this portfolio.
 
 Evidence: E4 and E8 in the [evidence map](evidence.md).
+
+## Later observational-model research
+
+The [Trishul case study](case-studies/trishul.md) extends this earlier temporal-network snapshot with completed recurrent/native observation models, latent-history probes, reset/access interventions and probabilistic path evaluation. The earlier TCN experiment and later recurrent/native experiments are separate architectures and populations.
+
+Nontrivial state/history learning did not establish qualified directional alpha or economic value against strong controls. Some later proposed fitting was source-rights blocked; frozen-output diagnostics must not be described as a newly trained model. Current qualitative scientific decisions and evidence limits are documented in the case study and E11.

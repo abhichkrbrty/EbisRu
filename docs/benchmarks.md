@@ -1,6 +1,13 @@
 # Engineering benchmarks
 
-These figures describe one completed **private archive recovery and conversion run**. They were checked against its final resource receipt and per-session qualification table. They were not rerun to prepare this portfolio, and licensed data are not provided for public reproduction.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/archive-recovery-dark.svg">
+  <img alt="Verified archive recovery: retrieve, verify, convert atomically and integrate; resource measurements apply to this run only" src="../assets/archive-recovery-light.svg">
+</picture>
+
+## Archive recovery and conversion
+
+The figures in this section describe one completed **private archive recovery and conversion run**. They were checked against its final resource receipt and per-session qualification table. They were not rerun to prepare this portfolio, and licensed data are not provided for public reproduction.
 
 | Measurement | Verified value | Scope |
 |:---|---:|:---|
@@ -32,3 +39,18 @@ RSS was sampled across the owned process tree; it is an observed peak, not a gua
 The tiny [synthetic pipeline](../demo/README.md) verifies behavior only. Its output is deliberately small and is not offered as a reproduction of the private scale benchmark.
 
 Evidence: E2–E3 in the [evidence map](evidence.md). Decimal GB means 10^9 bytes; GiB means 2^30 bytes.
+
+## Separate retained minute corpus
+
+A read-only Parquet-footer audit on **9 December 2026** independently counted:
+
+| Measurement | Verified value | Scope |
+| --- | ---: | --- |
+| Minute observations | **1,643,940** | Retained structural-state minute corpus, two instruments |
+| Instrument-session partitions | **4,230** | Physical Parquet files; one instrument/date partition |
+| Distinct session dates | **2,115** | Paired retained instrument dates |
+| Per-instrument observations | **821,970 each** | Two declared instruments; no broader universe claim |
+
+This measurement reads metadata rather than publishing market observations. It is a different dataset from the 60-session detailed one-second corpus and the application's recent-minute canonical snapshot. It has no attached 158-minute runtime or 0.871-GB memory claim. Physical partitions and repeated timestamps across instruments are not independent statistical trials. Row count alone does not certify completeness, point-in-time availability, data quality or prediction value.
+
+Evidence E10 identifies the bounded metadata verification; raw paths, file contents and licensed observations remain private.
