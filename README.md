@@ -1,72 +1,87 @@
 # EbisRu
 
-**Market data systems · Quantitative research · Machine learning**
-Independent research and engineering by [Abhi Chakraborty](https://github.com/abhichkrbrty).
+**Quantitative intelligence & systematic trading research**
+An independent research environment by [Abhi Chakraborty](https://github.com/abhichkrbrty).
 
-I built EbisRu to investigate market behavior at a resolution that price candles cannot explain. A candle compresses a period into a few values; it loses the order of trades, changing quotes, liquidity, and the conditions under which a decision could have been made. Before I could ask a useful modeling question, I needed a historical record I could trust.
+EbisRu exists to investigate whether observations of market behavior contain useful predictive information—and whether that information survives the conditions of an executable decision. I built it as a complete research-to-execution environment so that a promising idea could be examined across its mathematical assumptions, historical evidence, uncertainty, risk, and operational consequences.
 
-That requirement grew into a data and research system: recovering archives, validating what arrived, constructing causal observations, fitting models, comparing them against strong controls, and keeping research outputs separate from execution decisions.
+The objective is positive expectancy after realistic costs and risk. The research does not assume that such an edge has been found.
 
-**Explore:** [Data engineering](docs/data-engineering.md) · [Quantitative research](docs/quantitative-research.md) · [Trishul world-model research](docs/case-studies/trishul.md) · [Run the synthetic examples](demo/README.md).
+[Research journey](docs/quantitative-research.md) · [Trishul: artificial market understanding](docs/trishul.md) · [Industry and academic context](docs/research-context.md) · [Execution architecture](docs/trading-infrastructure.md)
 
 <a id="about-this-portfolio"></a>
-<a id="market-data-systems--quantitative-research--machine-learning"></a>
-
-## Building the data foundation
-
-The difficult part of a large historical backfill is knowing when it is correct. A downloaded object can be incomplete. A restarted job can duplicate work. A temporal join can silently use a future observation. A model can appear to improve because its comparison population changed.
-
-I addressed these as connected problems. The recovery path freezes object identities, verifies actual bytes and SHA-256 digests, fully reads compressed payloads, and records completion. Processing proceeds through bounded batches and session partitions. Staged outputs become accepted inputs only after validation; a repeat request checks the completion record before doing the work again.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/archive-recovery-dark.svg">
-  <img alt="Archive recovery results: 108 payloads, 54 recovered sessions, roughly 158 minutes, and 0.871 GB observed peak process-tree memory" src="assets/archive-recovery-light.svg">
-</picture>
-
-*One completed recovery/conversion/validation run: 11.64 GB of compressed archives, with integrity and restart checks retained alongside the outputs.*
-
+<a id="building-the-data-foundation"></a>
 <a id="engineering-at-a-glance"></a>
+<a id="explore-the-work"></a>
+<a id="from-a-forecast-to-an-execution-boundary"></a>
+<a id="from-historical-records-to-a-causal-experiment"></a>
+<a id="implementation-status"></a>
+<a id="market-data-systems--quantitative-research--machine-learning"></a>
+<a id="related-engineering-work"></a>
+<a id="run-the-public-demonstration"></a>
+<a id="scope-and-research-limits"></a>
+<a id="system-design"></a>
+<a id="what-i-built"></a>
+<a id="what-the-models-taught-me"></a>
 
-The run processed **464,013,890 reported market events**, recovering **108 payloads across 54 trading sessions** in **157.67 minutes** with **0.871 GB observed peak process-tree RSS**. Six existing sessions were reused to form a 60-date detailed corpus. These results matter because they show a backfill can be bounded by active work rather than by the size of the historical archive.
+## Begin with the question, then choose the machinery
 
-A **separate retained minute dataset** contains **1,643,940 observations, 4,230 instrument-session partitions, and 2,115 dates**. Those counts describe another corpus, not additional output measured by the recovery benchmark. [Exact measurements and denominators](docs/benchmarks.md) remain available for technical review.
+My early work reproduced conventional strategy families and built controls for evaluation, costs, chronology, and walk-forward research. The purpose was to learn which explanations survived scrutiny before adding a more elaborate intelligence system.
 
-## From historical records to a causal experiment
+That led through several approaches. Statistical state models tested whether market behavior had recurring structure. Conditional experiments asked whether those states improved existing decisions. Temporal and pattern research examined order and shape instead of treating a market as a set of isolated indicators. Later trade/quote and microstructure work investigated the observations that price candles compress away.
 
-Reliable files are only the beginning. The research needs the information available at a decision time, with instrument identity, session boundaries, quote age, and missingness intact. I separate causal features from future outcomes so an inference consumer does not need access to the answer it will later be judged against.
+This progression mattered because the results were different at each level. A stable regime was a useful description, but it did not establish incremental expectancy. A pattern could look coherent after completion without being distinguishable early enough to act. A model could predict activity or movement scale while remaining weak on direction.
+
+## A laboratory for the whole decision
 
 ```mermaid
 flowchart TB
-    A[Historical REST and private archives] --> B[Verified session partitions]
-    B --> C[Causal feature data]
-    B --> L[Separate future outcomes]
-    C --> R[Model research and evaluation]
-    L --> R
-    C --> I[Feature-only inference]
-    R -. private model artifacts .-> I
+    O[Market observations] --> R[Causal representations]
+    R --> S[Statistical hypotheses and controls]
+    R --> T[Temporal and neural models]
+    R --> W[Trishul: learned internal state]
+    S --> E[Matched evaluation and uncertainty]
+    T --> E
+    W --> E
+    E --> D[Delay, costs and remaining opportunity]
+    D --> Q[Risk and PAPER execution contracts]
+    E --> H[Reject or refine the research hypothesis]
+    H -. new frozen experiment .-> S
 ```
 
-*The same validated observations feed feature construction and outcome assessment through different contracts. Only causal features reach inference.*
+*Research and execution are separate decisions. A fitted model or a favorable descriptive result does not automatically authorize a trade.*
 
-A backward temporal join cannot repair earlier state with a later quote. Nor should an invalid latest quote be replaced with an older valid one and called current. Tests such as future-suffix mutation make these rules observable: changing later data must leave earlier features unchanged. The [data-engineering story](docs/data-engineering.md) explains these decisions and their application to enterprise backfills, reconciliation, and research platforms.
+I implemented market-data adapters, causal observation/feature/outcome boundaries, statistical and neural research paths, an experiment registry, chronological evaluation, and provider-independent execution interfaces. Risk checks, order identity, reconciliation, and restart state make the execution side concrete. A separate virtual shadow runtime supports recorded replay without a broker order sink.
 
-<a id="what-i-built"></a>
+These components let me ask a financial question without binding its answer to one broker, data vendor, backtesting engine, or model architecture. The payoff is architectural flexibility and a clear research boundary; comparative platform-speed or profitability superiority has not been measured.
 
-## What the models taught me
+## Trishul: from indicators toward an internal market model
 
-With this foundation in place, I investigated statistical state models, causal temporal networks, and recurrent market representations. The central question became more demanding than whether a model could fit a complex time series: **does it add useful future information beyond strong current-state, activity, volatility, and time-of-day controls?**
+The most ambitious line asks whether an artificial system can learn the evolving structure of a market through observation and experience. Trishul studies recurrent state, historical information, developing formations, probabilistic forecasts, and alternative future trajectories.
 
-[Trishul](docs/case-studies/trishul.md) explores that question through recurrent memory, latent-state analysis, multi-horizon forecasts, and scenario evaluation. Resetting recurrent state asks whether a model uses history. Comparing it with a strong reference asks whether that history adds useful information. Those are separate experiments, and their answers need not agree.
+Its contribution is a series of working models and controlled interventions that distinguish **what a model represents** from **what that representation adds**. Memory experiments showed meaningful retained information. Strong current-state controls explained much of the apparent increment, and improved reconstruction of history did not establish better anticipation.
 
-The research produced meaningful state/history representation and mixed distributional findings. Stronger controls reduced apparent incremental gains; the experiments did not establish qualified directional alpha or economic advantage. That result shaped the next questions rather than being hidden behind a favorable chart. [Research findings](docs/research-findings.md) retain the rejected hypotheses and unresolved comparisons.
+That is a scientific result about the tested candidates and objectives. It motivates more specific questions about information accessibility, perception, target design, and action timing. It does not establish that all market-state learning is futile.
 
-## From a forecast to an execution boundary
+[Explore Trishul as a research program](docs/trishul.md) or read [the detailed experiment case study](docs/case-studies/trishul.md).
 
-An accurate description of market activity does not automatically identify a trade. A forecast must survive delay, spread, available liquidity, and the remaining movement at the original endpoint. I keep the research assessment separate from provider, risk, order, and position contracts.
+## Significant accomplishments
 
-The implementation includes execution interfaces, a PAPER-constrained broker adapter, and a separate virtual shadow runtime with recorded replay checks. The [execution architecture](docs/trading-infrastructure.md) explains duplicate suppression, session handling, restart state, and the boundary between observational research and order submission.
+- Built a research-to-execution environment spanning conventional strategies, structural state discovery, temporal models, microstructure, recurrent representations, and risk/execution contracts.
+- Found recurring statistical structure, then tested—and rejected stronger usefulness claims that did not survive conditional and information comparisons.
+- Implemented feature-only neural inference and recurrent/path-model research with explicit chronology, support, memory, and scenario semantics.
+- Separated memory retention, uncertainty, direction, and executable opportunity through experiments rather than treating them as one measure of “intelligence.”
+- Built the historical data foundation needed to investigate those questions at finer resolution. Scale and resource measurements support that work in the [data-engineering case study](docs/data-engineering.md) and [benchmark ledger](docs/benchmarks.md).
 
-## Run the public demonstration
+## Where this sits in the field
+
+Market microstructure research motivates attention to changing quotes and order flow; recurrent forecasting and world-model research motivate learned temporal representations. Mature trading engines already provide extensive execution and backtesting machinery. EbisRu concentrates on an independently controlled research/intelligence layer with narrow execution interfaces. [The comparative assessment](docs/research-context.md) distinguishes those established ideas from my design choices and the actual experimental findings.
+
+## Inspect the work
+
+[Quantitative methodology](docs/quantitative-research.md) · [Machine learning](docs/machine-learning.md) · [Research findings](docs/research-findings.md) · [System architecture](docs/architecture.md) · [Options intelligence](docs/options-intelligence.md) · [Data engineering](docs/data-engineering.md)
+
+The public [synthetic demonstrations](demo/README.md) exercise causal alignment and probabilistic evaluation without private research data:
 
 ```sh
 python3 -B demo/synthetic_pipeline.py
@@ -74,24 +89,10 @@ python3 -B demo/probabilistic_evaluation.py
 python3 -B -m unittest discover -s demo -p 'test_*.py' -v
 ```
 
-The network-free examples use invented observations and Python's standard library. The **23 tests** cover temporal alignment, supported outcomes, deterministic behavior, partitioning, and evaluation arithmetic. They make selected contracts inspectable without distributing private models or restricted observations.
+## Current position and scope
 
-## Explore the work
+EbisRu is independent personal research, separate from RuruSystems. Public content contains selected methodology, architecture, qualitative findings, and independently written demonstrations. Private source, restricted data, fitted artifacts, and strategy rules are excluded under [NOTICE](NOTICE.md) and the [license scope](LICENSE).
 
-- [Architecture](docs/architecture.md), [data engineering](docs/data-engineering.md), and [benchmarks](docs/benchmarks.md): how the dataset becomes trustworthy.
-- [Quantitative research](docs/quantitative-research.md), [machine learning](docs/machine-learning.md), and [Trishul](docs/case-studies/trishul.md): questions, model families, controls, and interpretation.
-- [Trading infrastructure](docs/trading-infrastructure.md) and [options intelligence](docs/options-intelligence.md): downstream contracts and execution constraints.
-- [Technology stack](docs/technology-stack.md), [evidence map](docs/evidence.md), and [publication audit](docs/publication-audit.md): implementation detail and measurement provenance.
+The experiments have not established qualified prospective directional alpha or profitable live execution. Later dates were partly exposed during development, and small dependent populations limit inference. Some additional learning is source-permission gated. The latest targeted capture preparation is complete, while its economic comparison remains unscored and related execution research paused. Detailed [evidence](docs/evidence.md) and [findings](docs/research-findings.md) retain these distinctions.
 
-<a id="system-design"></a>
-<a id="implementation-status"></a>
-
-## Scope and research limits
-
-EbisRu is independent personal research, separate from RuruSystems. This public repository contains selected documentation and independently written synthetic examples. The implementation, datasets, fitted artifacts, private feature recipes, and strategy rules remain private; [NOTICE](NOTICE.md) and [license scope](LICENSE) describe the boundaries.
-
-The recovery was serial Python/Arrow/Parquet processing, not a Spark or distributed-cluster benchmark. The model studies are local research with limited, partly historically exposed evaluation populations. Authenticated streaming, current operational deployment, profitable live execution, and prospective alpha qualification are not established. The latest eight-date capture preparation is complete, while its economic comparison remains unscored and the related execution research paused. Detailed status and exposure qualifications remain in the linked evidence documents.
-
-## Related engineering work
-
-[Professional portfolio](https://github.com/abhichkrbrty/abhichkrbrty) · [Data-platform narrative](https://github.com/abhichkrbrty/abhichkrbrty/blob/main/docs/data-engineering.md) · [KalRu software/AI architecture](https://github.com/abhichkrbrty/Kala-Engine).
+[Professional research portfolio](https://github.com/abhichkrbrty/abhichkrbrty) · [Interactive research lineage: KinetRu](https://github.com/abhichkrbrty/Kinetru)

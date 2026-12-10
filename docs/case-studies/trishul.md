@@ -1,18 +1,36 @@
-# Trishul: what does a market world model actually learn?
+# Trishul — learning an internal model of market behavior
 
-[Quantitative research](../quantitative-research.md) · [Machine learning](../machine-learning.md) · [Evidence](../evidence.md)
-
-A market contains persistent structure: activity rises and falls, liquidity changes, volatility clusters, and observations depend on what came before. I developed Trishul within EbisRu to investigate whether a learned state could represent that evolving context and improve forecasts of what happened next.
-
-The interesting question was not simply whether a recurrent network could remember. It was whether its memory provided information that a strong description of the current market did not already contain. That distinction led to a series of statistical, recurrent, and native observational-model experiments, with explicit interventions on history, delivery, and readout.
-
-The work demonstrated nontrivial state and accessible history. It also showed how much harder it is to establish useful incremental anticipation: stronger controls reduced apparent gains, and the studies did not advance a qualified directional or economic model. This case study explains the modeling work and how those conclusions were reached.
+[Research identity](../trishul.md) · [Academic context](../research-context.md#trishul-and-world-model-research) · [Quantitative methodology](../quantitative-research.md)
 
 <a id="system-architecture"></a>
+<a id="trishul-what-does-a-market-world-model-actually-learn"></a>
+
+## The original ambition
+
+Trishul investigates whether an artificial observer can develop an internal representation of an evolving market through observation and experience. The objective includes persistent context, perception of developing situations, probabilistic expectation, and possible future trajectories. It is broader than fitting the next return and requires separate tests for each proposed ability.
+
+Conventional features make assumptions explicit but preselect what history reaches a learner. Learned state offers a different hypothesis: a recurrent observer might retain and organize useful information that an instantaneous engineered description misses. It can also learn ordinary persistence, activity, or clock. The research was designed to distinguish these explanations rather than infer understanding from an attractive latent plot.
+
+## The research progression
+
+The first statistical models predicted observable channels and tested residual/contradiction history. Recurrent studies then learned persistent state, examined its trajectories, and constructed conditional futures. Later work changed observation fidelity, perception encodings, history access, and retention objectives to investigate why earlier comparisons did not establish useful anticipation.
+
+This progression produced working models and explanatory experiments. It did not advance a qualified directional or economic model. The substantive finding is more precise: state/history can be represented and even retained more effectively without producing useful incremental future information under the tested controls.
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="../../assets/trishul-findings-compact-dark.svg">
+  <source media="(max-width: 640px)" srcset="../../assets/trishul-findings-compact-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="../../assets/trishul-findings-dark.svg">
+  <img alt="Trishul experimental findings distinguish represented state, improved retention, probabilistic scenarios and unresolved predictive increment" src="../../assets/trishul-findings-light.svg">
+</picture>
+
+*Qualitative experimental outcomes. The underlying studies have different objectives/populations and are not a version-performance leaderboard.*
 
 <a id="what-was-implemented"></a>
 
 <a id="trishul-market-state-learning-under-strong-controls"></a>
+
+The learned-state implementations still receive selected causal observation channels and explicit support masks. They do not remove feature design or provide an assumption-free view of a market. The distinction being tested is how history is represented and used beyond a current snapshot, not whether the model has escaped all human representation choices.
 
 ## From observations to a latent market state
 
@@ -43,6 +61,15 @@ flowchart TB
 *The sequence and later native models are distinct implementations. This diagram shows their shared causal boundary without treating their heads or results as interchangeable.*
 
 Later native work separates encoding from path prediction. A recurrent encoder produces state; an autoregressive decoder conditions subsequent path steps on that state and preceding decoder inputs. Positive distribution scales and seeded sampling support probabilistic path assessment. Early empirical/hybrid scenario references remain a separate family from these native decoder samples.
+
+The native path objective can be described by the autoregressive factorization
+
+$$
+p_\theta(\Delta x_{t+1:t+H}\mid z_t)
+=\prod_{h=1}^{H}p_\theta(\Delta x_{t+h}\mid z_t,\Delta x_{t+1:t+h-1}).
+$$
+
+During offline fitting, teacher forcing can supply preceding observed target increments to the decoder; those future values do not enter the current causal encoder state. During free generation, the decoder uses its own sampled previous increments. This difference matters when interpreting likelihood and generated trajectories: a good conditioned step score does not automatically qualify a long free rollout.
 
 Session carry, resets, gaps, serialization, and observation delivery are part of the model contract. Offline fitting changes learned parameters; updating runtime state with a new observation changes the information represented by those parameters. Carrying state forward is not online weight training.
 
@@ -101,6 +128,27 @@ Likelihood, proper distribution scores, Brier scores, coverage/width, point erro
 The public [synthetic evaluation example](../../demo/probabilistic_evaluation.py) makes general score arithmetic, matched support, and delayed-endpoint rules executable. It is independently written and does not reproduce a private forecasting model.
 
 <a id="engineering-lessons"></a>
+
+
+## Experience, objectives, and the learning curve
+
+The sequence research also compared different amounts of earlier fitting experience on a common later query population. The retained learning curve was essentially flat for the declared anticipation measures. That result limited the explanation that the tested candidate simply needed the additional experience already available in that experiment.
+
+It does not establish an asymptotic limit or show that larger, differently sourced training could never help. Together with the reset, probe, and stronger-control results, it made objective alignment and incremental information more specific research questions than a generic request for more memory or more epochs.
+
+## A retention intervention that changed the interpretation
+
+The later history-retention experiment kept the reference encoder's input/state architecture while changing the training objective toward reconstruction of the observed past. It improved historical reconstruction relative to the prediction-trained reference on its development assessment. The strong engineered context reference still reconstructed the declared history targets better, and the matched future-prediction combination did not advance. The gain is within the learned-state family, not superiority to the strongest reference.
+
+The two outcomes answer different questions. The first shows that retention is affected by the objective and that more history became recoverable. The second shows that this change did not establish the intended future-information benefit. Decoder, seed, and exposure differences limit attribution to the objective alone, and historically exposed dates limit independent confirmation.
+
+This does not prove that historical information is useless. It shows why “give the model more memory” is not a sufficient research explanation. The next hypothesis must identify which information is missing, how it should be learned or accessed, and why the existing strong reference cannot already use it.
+
+## Comparison with existing research
+
+World models and latent-dynamics research provide a useful vocabulary for state and possible futures. Trishul's inspected models are observational recurrent learners, not a replication of an action-conditioned stochastic state-space planner. No actor/critic policy trained through imagined market interactions has been qualified.
+
+Predictive representation learning provides another comparator for the choice of learning objective; probabilistic forecasting provides established distribution machinery. These connections locate the work in a field rather than establish novelty or equivalence. The [related-research assessment](../research-context.md#trishul-and-world-model-research) gives the primary references and comparison boundaries.
 
 ## What the findings mean
 

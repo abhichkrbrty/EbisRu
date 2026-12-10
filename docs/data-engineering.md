@@ -1,8 +1,10 @@
-# Data engineering
+# Data engineering for quantitative research
 
-I began the data infrastructure because high-resolution research needs more than a collection of price bars. It needs a reproducible account of what was observed, when it was available, which instrument/session it belongs to, and whether the underlying payload was complete. An error at this layer can become an apparently convincing model result later.
+EbisRu exists to investigate predictive information and systematic decisions. I built its data infrastructure because some of those questions need more than a collection of price bars. It needs a reproducible account of what was observed, when it was available, which instrument/session it belongs to, and whether the underlying payload was complete. An error at this layer can become an apparently convincing model result later.
 
 The largest completed recovery/conversion run processed **464,013,890 reported market-event records** from 108 compressed payloads. Its significance is the combination of scale and control: bounded processing, actual integrity checks, and accepted partitions that can survive interruption. The detailed [benchmark ledger](benchmarks.md) retains the exact run measurements.
+
+<a id="data-engineering"></a>
 
 ## Ingestion and recovery
 
@@ -71,3 +73,5 @@ A fresh metadata-only audit verified **1,643,940 retained minute observations ac
 The implementation demonstrates bounded Python/Arrow/Parquet processing, schema/support validation, provenance, session boundaries and recovery. It is not presented as a Spark cluster or distributed processing benchmark. S3-compatible object access does not imply AWS deployment. The streaming adapter's local replay evidence does not establish an activated live feed.
 
 For the infrastructure consuming these datasets, see [trading and execution boundaries](trading-infrastructure.md). For the professional review path, see the [data-engineering portfolio overview](https://github.com/abhichkrbrty/abhichkrbrty/blob/main/docs/data-engineering.md).
+
+[Return to the research program](../README.md) · [Industry and academic context](research-context.md).

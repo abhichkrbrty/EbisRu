@@ -1,6 +1,10 @@
 # Machine learning
 
-The reviewed implementation includes completed local neural training, reusable private model artifacts and an inference interface that consumes causal feature frames independently of the training and outcome pipeline.
+I investigated neural models to ask whether temporal context and richer observations could contribute beyond simpler causal references. The first completed temporal-network comparison studied several input groups under a common training/evaluation boundary. Later Trishul work shifted toward persistent internal state, historical information, and conditional future paths.
+
+The implementation includes completed local training, retained model artifacts, and feature-only inference. Those are the means to examine a hypothesis; model complexity is not the accomplishment by itself. The studies found mixed distributional improvements, weak direction, and no consistently better result from simply adding richer inputs.
+
+The [Trishul research identity](trishul.md) explains the broader artificial-market-understanding objective. [Related research](research-context.md) places the work beside established financial representation learning and probabilistic forecasting without a matched benchmark or superiority claim.
 
 ## Neural architecture
 

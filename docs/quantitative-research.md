@@ -1,8 +1,14 @@
-# Quantitative research & trading engineering
+# EbisRu — quantitative intelligence and systematic research
 
-[Repository overview](../README.md) · [Trishul case study](case-studies/trishul.md) · [Trading infrastructure](trading-infrastructure.md)
+[Project](../README.md) · [Trishul research identity](trishul.md) · [Comparative context](research-context.md) · [Trading infrastructure](trading-infrastructure.md)
 
-EbisRu separates **data construction**, **model learning**, **predictive qualification**, and **execution economics**. A system can learn persistent market structure and still fail to add useful prediction beyond strong causal controls. That distinction drives both the research and its public presentation.
+The original objective is to discover predictive information, test whether it survives stronger explanations, and assess whether it can support a systematic decision after realistic costs and risk. The implementation covers the complete lifecycle so that a forecast can be challenged before it reaches execution.
+
+The research progressed from conventional strategy controls and tournaments to recurring statistical states, conditional information tests, ordered morphology, temporal/neural models, microstructure, and Trishul's internal-state hypothesis. Those stages asked different questions. Structural regularity was found; stronger conditional usefulness was not thereby established. Later models investigated the evolution inside a situation rather than assuming a regime label explained it.
+
+This document retains the mathematical and experimental protocols beneath that journey. Its contribution is a testable research process and the findings it produced, not a claim that independent implementation creates a novel trading theory. [Industry and academic context](research-context.md) distinguishes internal comparisons from results reported in the literature.
+
+<a id="quantitative-research--trading-engineering"></a>
 
 ## 1. Research questions
 
